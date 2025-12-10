@@ -1,0 +1,69 @@
+CAPI=2:
+
+name: AFRL:bus:bus_addr_decoder:1.0.0
+description: AXI Lite address decoder block.
+
+filesets:
+  src:
+    files:
+      - src/bus_addr_decoder.v
+    file_type: verilogSource
+
+  tb_cocotb:
+    files:
+      - tb/tb_cocotb.py : {file_type : user, copyto : .}
+      - tb/tb_cocotb.v : { file_type: verilogSource }
+    
+  dep:
+    depend:
+      - AFRL:utility:helper:1.0.0
+    
+targets:
+  default: &default
+    description: Default for IP intergration.
+    filesets: [src, dep]
+
+  lint:
+    description: Lint with Verible
+    filesets: [src]
+    toplevel: bus_addr_verify
+    default_tool: veriblelint
+    tools:
+      veriblelint:
+        rules:
+         - "-explicit-parameter-storage-type,-parameter-name-style,-line-length,-no-trailing-spaces"
+
+  sim_cocotb:
+    <<: *default
+    description: Cocotb unit tests
+    flow: sim
+    flow_options:
+      tool: icarus
+      cocotb_module: tb_cocotb
+      timescale: 1ns/1ns
+      vcs_options: [-timescale=1ns/1ns]
+    filesets_append: [tb_cocotb]
+    toplevel: tb_cocotb
+    parameters:
+      - ADDRESS_WIDTH
+      - ADDRESS
+      - REGION
+
+parameters:
+  ADDRESS_WIDTH:
+    datatype    : int
+    default     : 32
+    description : number of bits for address bus
+    paramtype   : vlogparam
+
+  ADDRESS:
+    datatype    : int
+    default     : 1151467520
+    description : address to match (32'h44A20000 as an int)
+    paramtype   : vlogparam
+    
+  REGION:
+    datatype    : int
+    default     : 65535
+    description : region that address match will be valid (32'h0000FFFF as an int).
+    paramtype   : vlogparam
