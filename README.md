@@ -1,5 +1,5 @@
-# APB3 SLAVE
-### APB3 slave to Analog Devices uP interface
+# Bus Address Decoder
+### Verify bus address is within a base address + region. 
 ---
 
 ![image](docs/manual/img/AFRL.png)
@@ -8,9 +8,9 @@
 
   author: Jay Convertino   
   
-  date: 2024.03.19
+  date: 2025.12.16
   
-  details: Interface analog devices uP interface devices to APB3 bus
+  details: Verify bus address is within a base address + region.
   
   license: MIT   
    
@@ -31,8 +31,8 @@
 ### DOCUMENTATION
   For detailed usage information, please navigate to one of the following sources. They are the same, just in a different format.
 
-  - [up_apb3.pdf](docs/manual/up_apb3.pdf)
-  - [github page](https://johnathan-convertino-afrl.github.io/up_apb3/)
+  - [bus_addr_decoder.pdf](docs/manual/bus_addr_decoder.pdf)
+  - [github page](https://johnathan-convertino-afrl.github.io/bus_addr_decoder/)
 
 ### PARAMETERS
 
@@ -42,11 +42,10 @@
 ### COMPONENTS
 #### SRC
 
-* up_apb3.v
+* bus_addr_decoder.v
 
 #### TB
 
-* tb_apb3.v
 * tb_cocotb.py
 * tb_cocotb.v
   

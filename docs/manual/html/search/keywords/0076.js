@@ -1,1 +1,1 @@
-﻿NDSearch.OnPrefixDataLoaded("v",["File"],[["v",,[[,"tb_apb3.v",,,0,"File2:tb_apb3.v:tb_apb3.v"],[,"tb_coctb.v",,,0,"File2:tb_cocotb.v:tb_coctb.v"],[,"up_apb3.v",,,0,"File:up_apb3.v:up_apb3.v"]]]]);
+﻿NDSearch.OnPrefixDataLoaded("v",["File"],[["v",,[[,"bus_addr_decoder.v",,,0,"File:bus_addr_decoder.v:bus_addr_decoder.v"],[,"tb_cocotb.v",,,0,"File2:tb_cocotb.v:tb_cocotb.v"]]]]);

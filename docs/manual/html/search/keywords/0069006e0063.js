@@ -1,1 +1,1 @@
-﻿NDSearch.OnPrefixDataLoaded("inc",["Function"],[["increment",,[[,"increment test",,,0,"File2:tb_cocotb.py:increment_test"],[,"increment test stream",,,0,"File2:tb_cocotb.py:increment_test_stream"]]]]);
+﻿NDSearch.OnPrefixDataLoaded("inc",["Function"],[["increment_test_address",,[[,,,,0,"File2:tb_cocotb.py:increment_test_address"]]],["increment_test_connect_till_timout",,[[,,,,0,"File2:tb_cocotb.py:increment_test_connect_till_timout"]]],["increment_test_fail_address",,[[,,,,0,"File2:tb_cocotb.py:increment_test_fail_address"]]]]);

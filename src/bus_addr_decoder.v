@@ -1,12 +1,12 @@
 //******************************************************************************
-// file:    axi_lite_otm.v
+// file:    bus_addr_decoder.v
 //
 // author:  JAY CONVERTINO
 //
-// date:    2025/12/01
+// date:    2025/12/16
 //
 // about:   Brief
-// AXI Lite Single master to multiple slave crossbar.
+// Decode input address is in the region specified.
 //
 // license: License MIT
 // Copyright 2025 Jay Convertino
@@ -36,9 +36,9 @@
 `default_nettype none
 
 /*
- * Module: up_apb3
+ * Module: bus_addr_decoder
  *
- * APB3 slave to uP interface
+ * Decode input address is in the region specified.
  *
  * Parameters:
  *
@@ -47,7 +47,12 @@
  *   REGION           - Region for the address that is valid for the SLAVE ADDRESS.
  *
  * Ports:
- *
+ *  timeout           - Input that will kick the core out of the connected state.
+ *  connected         - Output that when Active high indicates a valid address has been applied.
+ *  aclk              - Clock input
+ *  arstn             - Negative reset
+ *  addr              - Address to decode
+ *  valid             - Input address is valid.
  *
  */
 module bus_addr_decoder #(
@@ -64,15 +69,30 @@ module bus_addr_decoder #(
     input   wire                            valid
   );
   
+  // Group: States
+  // Core has 3 states, that includes an error state.
+  //
+  //  <WAIT_FOR_ADDR> - d1
+  //  <CONNECTED>     - d3
+  //  <ERROR>         - d0
+
+  // State: WAIT_FOR_ADDR
+  // Wait for a valid input address, and if its in the region of the address signal connect is valid.
   localparam WAIT_FOR_ADDR  = 2'd1;
+  // State: CONNECTED
+  // Continue to check address in connected state. If a invalid address is applied, then go back to WAIT_FOR_ADDR.
   localparam CONNECTED      = 2'd3;
+  // State: ERROR
+  // Machine in bad state.
   localparam ERROR          = 2'd0;
 
+  // state register
   reg   [1:0]               r_state;
   reg                       r_connect;
   
   assign connected = r_connect;
 
+  // main logic
   always @(posedge aclk)
   begin
     if(arstn == 1'b0)
@@ -82,11 +102,13 @@ module bus_addr_decoder #(
     end else begin
       r_state   <= r_state;
       
+      //state machine
       case(r_state)
         WAIT_FOR_ADDR:
         begin
           r_connect <= 1'b0;
           
+          //check if the address is in are region, is valid and we are not in a timeout.
           if((addr & ~REGION) == ADDRESS && valid && !timeout)
           begin
             r_connect <= 1'b1;
@@ -95,8 +117,12 @@ module bus_addr_decoder #(
         end
         CONNECTED:
         begin
+          r_connect <= 1'b1;
+          
+          //check if the address region is invalid or we are in a timeout.
           if((((addr & ~REGION) != ADDRESS) && valid) || timeout)
           begin
+            //keep the connection in a timeout for an extra clock cycle. This is for reponse stuff... not really needed.
             r_connect <= timeout;
             r_state   <= WAIT_FOR_ADDR;
           end

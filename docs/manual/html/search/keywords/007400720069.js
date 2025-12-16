@@ -1,0 +1,1 @@
+﻿NDSearch.OnPrefixDataLoaded("tri",["Function"],[["trigger_timeout",,[[,,,,0,"File2:tb_cocotb.py:trigger_timeout"]]]]);

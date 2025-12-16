@@ -1,4 +1,4 @@
-PROJECT_NAME := up_apb3
+PROJECT_NAME := bus_addr_decoder
 
 MK_DIR := makefiles
 

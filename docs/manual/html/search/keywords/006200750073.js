@@ -1,0 +1,1 @@
+﻿NDSearch.OnPrefixDataLoaded("bus",["Module","File"],[["bus_addr_decoder",,[[,,,,0,"File:bus_addr_decoder.v:bus_addr_decoder","SystemVerilogModule:bus_addr_decoder"],[,"bus_addr_decoder.v",,,1,"File:bus_addr_decoder.v:bus_addr_decoder.v"]]]]);
